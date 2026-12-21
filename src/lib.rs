@@ -331,7 +331,8 @@ impl GameSession {
     pub fn verdict(&self, wall_elapsed_ms: u64) -> ScoreVerdict {
         let limit_ms = self.config.time_limit_secs * 1_000;
         if wall_elapsed_ms > limit_ms + CLOCK_DEVIATION_TOLERANCE_MS {
-            let overtime_secs = (wall_elapsed_ms as f64 / 1_000.0) - self.config.time_limit_secs as f64;
+            let overtime_secs =
+                (wall_elapsed_ms as f64 / 1_000.0) - self.config.time_limit_secs as f64;
             return ScoreVerdict::Invalidated { overtime_secs };
         }
         let score = self.score as f64;

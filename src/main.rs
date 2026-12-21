@@ -4,7 +4,9 @@ use std::env;
 use std::io::{self, Write};
 use std::process::ExitCode;
 
-use eatcat::{GameConfig, GameError, GameSession, KeyBindings, Lane, Pattern, DEFAULT_TIME_LIMIT_SECS};
+use eatcat::{
+    GameConfig, GameError, GameSession, KeyBindings, Lane, Pattern, DEFAULT_TIME_LIMIT_SECS,
+};
 
 fn parse_args<I>(args: I) -> Result<(GameConfig, u64, bool), GameError>
 where
@@ -51,7 +53,9 @@ where
                 demo = true;
             }
             other => {
-                return Err(GameError::InvalidArgument(format!("unknown flag '{other}'")));
+                return Err(GameError::InvalidArgument(format!(
+                    "unknown flag '{other}'"
+                )));
             }
         }
     }
