@@ -1,0 +1,8 @@
+[package]
+name = "eatcat"
+version = "0.1.0"
+edition = "2021"
+description = "EatCat (吃掉小猫猫), now with a type system and zero eval() calls"
+repository = "https://github.com/122440367/eatcat"
+
+[dependencies]
